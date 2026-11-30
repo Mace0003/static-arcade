@@ -5,6 +5,16 @@ const modal=$('#game-modal');
 const content=$('#game-content');
 let activeFilter='all';
 let cleanup=()=>{};
+const guestGames={
+  merge:{title:'Merge Numbers',src:'https://mentogames.com/embed/merge-numbers',page:'https://mentogames.com/game/merge-numbers',height:1081},
+  sudoku:{title:'Sudoku',src:'https://mentogames.com/embed/sudoku',page:'https://mentogames.com/game/sudoku',height:1219},
+  skystack:{title:'Sky Stack',src:'https://mentogames.com/embed/sky-stack',page:'https://mentogames.com/game/sky-stack',height:1164},
+  marble:{title:'Marble Maze',src:'https://mentogames.com/embed/marble-maze',page:'https://mentogames.com/game/marble-maze',height:1068},
+  pinball:{title:'Pinball Storm',src:'https://mentogames.com/embed/pinball-storm',page:'https://mentogames.com/game/pinball-storm',height:1164},
+  drift:{title:'Drift Master',src:'https://mentogames.com/embed/drift-master',page:'https://mentogames.com/game/drift-master',height:624},
+  apex:{title:'Apex Run',src:'https://mentogames.com/embed/apex-run',page:'https://mentogames.com/game/apex-run',height:624},
+  cupcake:{title:'Cupcake Rush',src:'https://mentogames.com/embed/cupcake-rush',page:'https://mentogames.com/game/cupcake-rush',height:1044}
+};
 
 function filterGames(){
   const term=$('#search').value.trim().toLowerCase();
@@ -33,8 +43,13 @@ function openGame(id){
   cleanup(); cleanup=()=>{};
   modal.hidden=false;
   document.body.style.overflow='hidden';
-  if(id==='tictactoe')ticTacToe();
-  if(id==='reaction')reflexRally();
+  if(id.startsWith('embed:')){
+    const game=guestGames[id.slice(6)];
+    $('#modal-title').textContent=game.title;
+    content.innerHTML='<p class="embed-note">Tap the Play button inside the game to start. If it looks blank, try the game in a new tab.</p><iframe class="embed-frame" src="'+game.src+'" title="'+game.title+' game" width="720" height="'+game.height+'" loading="lazy" allow="fullscreen; autoplay; gyroscope; accelerometer"></iframe><p class="embed-credit"><a href="https://mentogames.com" target="_blank" rel="noopener noreferrer" aria-label="Creator credit">Creator credit ↗</a></p>';
+    cleanup=()=>{content.innerHTML=''};
+  }else if(id==='tictactoe')ticTacToe();
+  else if(id==='reaction')reflexRally();
   $('.close-button').focus();
 }
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openGame(button.dataset.open)));
