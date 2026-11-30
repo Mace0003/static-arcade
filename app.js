@@ -82,16 +82,22 @@ playlistSearch.addEventListener('input',()=>{
   const query=normalizeSongText(playlistSearch.value);
   const ranked=songChoices.map((button,index)=>({button,index,score:songMatchScore(query,button)}));
   ranked.sort((a,b)=>a.score-b.score||a.index-b.index);
+  const songList=$('.song-list');
   ranked.forEach(({button},index)=>{
     button.hidden=false;
-    button.style.order=String(index);
     const number=button.querySelector('span');
     if(number)number.textContent=String(index+1).padStart(2,'0');
+    songList.append(button);
   });
   const matches=query?ranked.filter(item=>item.score<=0.68):ranked;
   songChoices.forEach(button=>{button.hidden=!matches.some(item=>item.button===button)});
   $('#song-result-count').textContent=query?`${matches.length} CLOSE MATCH${matches.length===1?'':'ES'}`:'TOP 10 PICKS';
   $('#song-no-results').hidden=matches.length!==0;
+});
+playlistSearch.addEventListener('keydown',event=>{
+  if(event.key!=='Enter')return;
+  const closestMatch=$('.song-choice:not([hidden])');
+  if(closestMatch){event.preventDefault();loadSong(closestMatch)}
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!musicModal.hidden)closeMusicPlayer()});
 
