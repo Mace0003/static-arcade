@@ -8,7 +8,11 @@ The arcade has two built-in games, Tic-Tac-Toe and Reflex Rally, plus eight gues
 
 ## Music
 
-The Soundstage embeds ten recommended official music videos from YouTube in a player on the page. Its search ranks the closest title and artist matches, including small spelling errors. Closing the panel pauses the selected song; reopening it keeps the same song and playback position. Playback still depends on YouTube availability, the video's embed settings, and the visitor's network. YouTube player controls and branding are shown as required by the service.
+The Soundstage embeds ten recommended music videos from YouTube in a player on the page. With a restricted YouTube Data API key configured in `app.js`, search queries YouTube for embeddable music videos and can page through additional results. Without that key, search ranks the closest match among the ten built-in picks. Closing the panel pauses the selected song; reopening it keeps the same song and playback position. Playback still depends on YouTube availability, the video's embed settings, API quota, and the visitor's network. YouTube player controls and branding are shown as required by the service.
+
+### Enable broader YouTube search
+
+Create a YouTube Data API v3 key in Google Cloud, restrict it to the website's HTTP referrer (for GitHub Pages, `https://mace0003.github.io/*`) and restrict its API access to YouTube Data API v3. Add that key to the `youtubeApiKey` constant in `app.js` before publishing. A website key is visible to visitors, so referrer and API restrictions are essential. Visitors do not need a Google or YouTube sign-in. Search covers YouTube's returned results, not literally every video/song, and some videos cannot be embedded or played in some regions/networks.
 
 ## Run it
 

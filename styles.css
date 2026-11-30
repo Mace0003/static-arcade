@@ -98,4 +98,8 @@
 .song-no-results{margin:8px 0 0;padding:11px 12px;border:1px solid rgba(211,221,255,.1);border-radius:6px;color:#a5abc0;font-size:9px;line-height:1.5}
 .song-no-results[hidden]{display:none}
 .song-choice[hidden]{display:none}
+.load-more-songs{display:block;width:100%;margin:0 0 12px;padding:10px;border:1px solid rgba(183,166,255,.32);border-radius:6px;background:rgba(116,101,177,.12);color:#ded6ff;font:600 9px var(--body);cursor:pointer}
+.load-more-songs:hover{background:rgba(116,101,177,.24)}
+.load-more-songs:disabled{opacity:.6;cursor:wait}
+.load-more-songs[hidden]{display:none}
 @media(max-width:680px){.song-list-heading{font-size:7px}.song-list-heading span:last-child{font-size:6px}}

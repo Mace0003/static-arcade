@@ -20,8 +20,14 @@ const musicModal=$('#music-modal');
 const musicNav=$('.nav-music');
 const youtubePlayer=$('#youtube-player');
 const playlistSearch=$('#playlist-search');
+const songList=$('.song-list');
 const songChoices=[...document.querySelectorAll('.song-choice')];
+const youtubeApiKey=''; // Add a site-restricted YouTube Data API key to enable live catalog search.
 let selectedSong=songChoices[0];
+let searchTimer;
+let searchRequest=0;
+let nextSongPageToken='';
+let activeYouTubeQuery='';
 function normalizeSongText(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function editDistance(left,right){
   const previous=Array.from({length:right.length+1},(_,index)=>index);
@@ -53,7 +59,7 @@ function loadSong(choice){
   const currentFrame=youtubePlayer.querySelector('iframe');
   const keepCurrentFrame=currentFrame&&selectedSong===choice;
   selectedSong=choice;
-  songChoices.forEach(button=>{
+  songList.querySelectorAll('.song-choice').forEach(button=>{
     const active=button===choice;
     button.classList.toggle('active',active);
     button.setAttribute('aria-pressed',String(active));
@@ -77,12 +83,13 @@ function openMusicPlayer(){musicModal.hidden=false;document.body.style.overflow=
 function closeMusicPlayer(){const frame=youtubePlayer.querySelector('iframe');if(frame)frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');musicModal.hidden=true;document.body.style.overflow='';musicNav.focus()}
 document.querySelectorAll('[data-music-open]').forEach(button=>button.addEventListener('click',openMusicPlayer));
 document.querySelectorAll('[data-music-close]').forEach(button=>button.addEventListener('click',closeMusicPlayer));
-songChoices.forEach(button=>button.addEventListener('click',()=>loadSong(button)));
-playlistSearch.addEventListener('input',()=>{
-  const query=normalizeSongText(playlistSearch.value);
+songList.addEventListener('click',event=>{
+  const choice=event.target.closest('.song-choice');
+  if(choice)loadSong(choice);
+});
+function renderRecommendedSongs(query=''){
   const ranked=songChoices.map((button,index)=>({button,index,score:songMatchScore(query,button)}));
   ranked.sort((a,b)=>a.score-b.score||a.index-b.index);
-  const songList=$('.song-list');
   ranked.forEach(({button},index)=>{
     button.hidden=false;
     const number=button.querySelector('span');
@@ -91,13 +98,72 @@ playlistSearch.addEventListener('input',()=>{
   });
   const matches=query?ranked.filter(item=>item.score<=0.68):ranked;
   songChoices.forEach(button=>{button.hidden=!matches.some(item=>item.button===button)});
-  $('#song-result-count').textContent=query?`${matches.length} CLOSE MATCH${matches.length===1?'':'ES'}`:'TOP 10 PICKS';
+  $('#song-result-count').textContent=query?`${matches.length} CLOSEST IN TOP 10`:'TOP 10 PICKS';
+  $('#song-no-results').textContent='No close match in these picks. Live YouTube search needs a restricted API key.';
   $('#song-no-results').hidden=matches.length!==0;
+  $('#load-more-songs').hidden=true;
+}
+function makeYouTubeResult(result,index){
+  const button=document.createElement('button');
+  button.className='song-choice';
+  button.type='button';
+  button.dataset.videoId=result.id.videoId;
+  button.dataset.songTitle=result.snippet.title;
+  button.dataset.songArtist=result.snippet.channelTitle;
+  button.setAttribute('aria-pressed','false');
+  const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
+  const title=document.createElement('strong');title.textContent=result.snippet.title;
+  const artist=document.createElement('small');artist.textContent=`${result.snippet.channelTitle} · YouTube`;
+  button.append(number,title,artist);
+  return button;
+}
+async function requestYouTubeSongs(query,pageToken=''){
+  const requestId=searchRequest;
+  const url=new URL('https://www.googleapis.com/youtube/v3/search');
+  url.search=new URLSearchParams({part:'snippet',type:'video',q:query,videoCategoryId:'10',videoEmbeddable:'true',videoSyndicated:'true',maxResults:'10',order:'relevance',key:youtubeApiKey,...(pageToken?{pageToken}:{})});
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('YouTube search request failed.');
+  const data=await response.json();
+  if(requestId!==searchRequest)return;
+  const results=(data.items||[]).filter(item=>item.id&&item.id.videoId&&item.snippet);
+  if(pageToken){
+    const start=songList.querySelectorAll('.song-choice').length;
+    results.forEach((result,index)=>songList.append(makeYouTubeResult(result,start+index)));
+  }else{
+    songList.replaceChildren(...results.map(makeYouTubeResult));
+  }
+  nextSongPageToken=data.nextPageToken||'';
+  $('#song-result-count').textContent=`${songList.querySelectorAll('.song-choice').length} YOUTUBE RESULTS`;
+  $('#song-no-results').textContent=results.length?'':'No embeddable music results found for that search.';
+  $('#song-no-results').hidden=songList.querySelectorAll('.song-choice').length!==0;
+  $('#load-more-songs').hidden=!nextSongPageToken;
+}
+playlistSearch.addEventListener('input',()=>{
+  const query=playlistSearch.value.trim();
+  clearTimeout(searchTimer);
+  searchRequest++;
+  nextSongPageToken='';
+  activeYouTubeQuery=query;
+  if(!query){renderRecommendedSongs();return}
+  if(!youtubeApiKey){renderRecommendedSongs(normalizeSongText(query));return}
+  searchTimer=setTimeout(async()=>{
+    $('#song-result-count').textContent='SEARCHING YOUTUBE…';
+    $('#song-no-results').hidden=true;
+    try{await requestYouTubeSongs(query)}
+    catch{$('#song-result-count').textContent='SEARCH UNAVAILABLE';$('#song-no-results').textContent='YouTube search is temporarily unavailable. Try again in a moment.';$('#song-no-results').hidden=false}
+  },350);
 });
 playlistSearch.addEventListener('keydown',event=>{
   if(event.key!=='Enter')return;
   const closestMatch=$('.song-choice:not([hidden])');
   if(closestMatch){event.preventDefault();loadSong(closestMatch)}
+});
+$('#load-more-songs').addEventListener('click',async()=>{
+  if(!youtubeApiKey||!nextSongPageToken)return;
+  const button=$('#load-more-songs');button.disabled=true;button.textContent='Loading…';
+  try{await requestYouTubeSongs(activeYouTubeQuery,nextSongPageToken)}
+  catch{$('#song-result-count').textContent='SEARCH UNAVAILABLE';$('#song-no-results').textContent='Could not load more songs. Try again.';$('#song-no-results').hidden=false}
+  finally{button.disabled=false;button.textContent='Load more songs'}
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!musicModal.hidden)closeMusicPlayer()});
 
