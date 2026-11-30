@@ -52,7 +52,22 @@ function openGame(id){
   else if(id==='reaction')reflexRally();
   $('.close-button').focus();
 }
-document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openGame(button.dataset.open)));
+cards.forEach(card=>{
+  const title=card.querySelector('h3')?.textContent.trim()||'game';
+  const launchId=card.classList.contains('guest-card')?'embed:'+card.dataset.game:card.dataset.game;
+  card.tabIndex=0;
+  card.setAttribute('role','group');
+  card.setAttribute('aria-label','Play '+title);
+  card.addEventListener('click',event=>{
+    if(event.target.closest('a'))return;
+    openGame(launchId);
+  });
+  card.addEventListener('keydown',event=>{
+    if(event.target!==card||!['Enter',' '].includes(event.key))return;
+    event.preventDefault();
+    openGame(launchId);
+  });
+});
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',closeGame));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeGame()});
 function ticTacToe(){
