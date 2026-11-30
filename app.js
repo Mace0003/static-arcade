@@ -46,7 +46,7 @@ function openGame(id){
   if(id.startsWith('embed:')){
     const game=guestGames[id.slice(6)];
     $('#modal-title').textContent=game.title;
-    content.innerHTML='<p class="embed-note">Tap the Play button inside the game to start. If it looks blank, try the game in a new tab.</p><iframe class="embed-frame" src="'+game.src+'" title="'+game.title+' game" width="720" height="'+game.height+'" loading="lazy" allow="fullscreen; autoplay; gyroscope; accelerometer"></iframe><p class="embed-credit"><a href="https://mentogames.com" target="_blank" rel="noopener noreferrer" aria-label="Creator credit">Creator credit ↗</a></p>';
+    content.innerHTML='<p class="embed-note">Tap the Play button inside the game to start. The game stays here in STATIC.</p><div class="embed-stage"><iframe class="embed-frame" src="'+game.src+'" title="'+game.title+' game" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-presentation" allow="fullscreen; autoplay; gyroscope; accelerometer"></iframe></div><p class="embed-credit"><a href="https://mentogames.com" target="_blank" rel="noopener noreferrer" aria-label="Creator credit">Creator credit ↗</a></p>';
     cleanup=()=>{content.innerHTML=''};
   }else if(id==='tictactoe')ticTacToe();
   else if(id==='reaction')reflexRally();

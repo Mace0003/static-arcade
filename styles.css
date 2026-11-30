@@ -31,3 +31,12 @@
 /* Keep the iframe at its published 480px embed size, then scale the complete frame into the card. */
 .guest-preview{aspect-ratio:480 / var(--guest-height)}
 .guest-preview-frame{position:absolute;left:0;top:0;width:480px;height:var(--frame-height);max-width:none;transform-origin:top left;border:0}
+/* Guest game cards use a shared artwork frame; only launch the remote game in the STATIC player. */
+.guest-art{position:relative;display:grid;place-items:center;aspect-ratio:16/10!important;height:auto!important;min-height:150px;overflow:hidden;background:#10131f;isolation:isolate}
+.guest-art-glow{position:absolute;width:54%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(178,157,255,.38),rgba(116,103,207,.12) 48%,transparent 72%);filter:blur(5px)}
+.guest-art-symbol{position:relative;z-index:1;font:600 clamp(40px,5vw,68px)/1 var(--display);color:#e9e5ff;text-shadow:0 0 30px rgba(184,167,255,.5)}
+.guest-art-label{position:absolute;left:14px;bottom:12px;color:#d5d8eb;font:600 8px var(--body);letter-spacing:1.5px;text-transform:uppercase}
+.art-sudoku .guest-art-symbol,.art-cupcake-rush .guest-art-symbol{color:#c3edff}.art-sky-stack .guest-art-symbol,.art-apex-run .guest-art-symbol{color:#ffe3a7}.art-pinball-storm .guest-art-symbol,.art-drift-master .guest-art-symbol{color:#ffb5cf}
+.embed-stage{width:100%;height:min(68vh,700px);min-height:420px;overflow:hidden;border-radius:6px;background:#090b14}
+.embed-frame{width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:6px}
+@media(max-width:680px){.guest-art{min-height:0}.guest-art-label{left:9px;bottom:8px;font-size:6px;letter-spacing:1px}.embed-stage{height:63vh;min-height:360px}}
