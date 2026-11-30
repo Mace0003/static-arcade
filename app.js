@@ -18,40 +18,40 @@ const guestGames={
 
 const musicModal=$('#music-modal');
 const musicNav=$('.nav-music');
-const spotifyPlayer=$('#spotify-player');
-const spotifyOpenLink=$('#spotify-open-link');
+const youtubePlayer=$('#youtube-player');
+const 
 const playlistSearch=$('#playlist-search');
-const spotifyChoices=[...document.querySelectorAll('.spotify-choice')];
-let selectedPlaylist=spotifyChoices[0];
-function loadSpotifyPlaylist(choice){
+const songChoices=[...document.querySelectorAll('.song-choice')];
+let selectedSong=songChoices[0];
+function loadSong(choice){
   if(!choice)return;
-  selectedPlaylist=choice;
-  spotifyChoices.forEach(button=>{
+  selectedSong=choice;
+  songChoices.forEach(button=>{
     const active=button===choice;
     button.classList.toggle('active',active);
     button.setAttribute('aria-pressed',String(active));
   });
-  const playlistId=choice.dataset.spotifyId;
-  const title=choice.dataset.spotifyTitle;
+  const videoId=choice.dataset.videoId;
+  const title=choice.dataset.songTitle;
+  const artist=choice.dataset.songArtist;
   const frame=document.createElement('iframe');
-  frame.title=`Spotify player: ${title}`;
-  frame.src=`https://open.spotify.com/embed/playlist/${encodeURIComponent(playlistId)}?utm_source=static_arcade`;
-  frame.loading='lazy';
-  frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  frame.title=`${title} by ${artist} — embedded YouTube player`;
+  frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?playsinline=1&rel=0`;
+  frame.loading='eager';
+  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
-  spotifyPlayer.replaceChildren(frame);
-  spotifyOpenLink.href=`https://open.spotify.com/playlist/${encodeURIComponent(playlistId)}`;
+  youtubePlayer.replaceChildren(frame);
   musicNav.querySelector('small').textContent='Listen now';
 }
-function openMusicPlayer(){musicModal.hidden=false;document.body.style.overflow='hidden';loadSpotifyPlaylist(selectedPlaylist);$('.music-close').focus()}
+function openMusicPlayer(){musicModal.hidden=false;document.body.style.overflow='hidden';loadSong(selectedSong);$('.music-close').focus()}
 function closeMusicPlayer(){musicModal.hidden=true;document.body.style.overflow='';musicNav.focus()}
 document.querySelectorAll('[data-music-open]').forEach(button=>button.addEventListener('click',openMusicPlayer));
 document.querySelectorAll('[data-music-close]').forEach(button=>button.addEventListener('click',closeMusicPlayer));
-spotifyChoices.forEach(button=>button.addEventListener('click',()=>loadSpotifyPlaylist(button)));
+songChoices.forEach(button=>button.addEventListener('click',()=>loadSong(button)));
 playlistSearch.addEventListener('input',()=>{
   const query=playlistSearch.value.trim().toLowerCase();
-  spotifyChoices.forEach(button=>{button.hidden=!button.textContent.toLowerCase().includes(query)});
+  songChoices.forEach(button=>{button.hidden=!button.textContent.toLowerCase().includes(query)});
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!musicModal.hidden)closeMusicPlayer()});
 
