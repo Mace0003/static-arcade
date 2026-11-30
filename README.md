@@ -8,7 +8,7 @@ The arcade has two built-in games, Tic-Tac-Toe and Reflex Rally, plus eight gues
 
 ## Music
 
-The Soundstage embeds official music videos from YouTube in a player on the page. Visitors can choose a song without signing in. Playback still depends on YouTube availability, the video's embed settings, and the visitor's network. YouTube player controls and branding are shown as required by the service.
+The Soundstage embeds ten recommended official music videos from YouTube in a player on the page. Its search ranks the closest title and artist matches, including small spelling errors. Closing the panel pauses the selected song; reopening it keeps the same song and playback position. Playback still depends on YouTube availability, the video's embed settings, and the visitor's network. YouTube player controls and branding are shown as required by the service.
 
 ## Run it
 

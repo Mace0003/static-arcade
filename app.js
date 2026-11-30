@@ -22,35 +22,76 @@ const youtubePlayer=$('#youtube-player');
 const playlistSearch=$('#playlist-search');
 const songChoices=[...document.querySelectorAll('.song-choice')];
 let selectedSong=songChoices[0];
+function normalizeSongText(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function editDistance(left,right){
+  const previous=Array.from({length:right.length+1},(_,index)=>index);
+  for(let row=1;row<=left.length;row++){
+    let diagonal=previous[0];
+    previous[0]=row;
+    for(let column=1;column<=right.length;column++){
+      const above=previous[column];
+      previous[column]=Math.min(previous[column]+1,previous[column-1]+1,diagonal+(left[row-1]===right[column-1]?0:1));
+      diagonal=above;
+    }
+  }
+  return previous[right.length];
+}
+function songMatchScore(query,button){
+  if(!query)return 0;
+  const title=normalizeSongText(button.dataset.songTitle||'');
+  const artist=normalizeSongText(button.dataset.songArtist||'');
+  const fields=[title,artist,`${title} ${artist}`];
+  if(fields.some(field=>field.includes(query)||query.includes(field)))return 0;
+  const queryWords=query.split(' ').filter(Boolean);
+  const candidates=[...new Set(fields.flatMap(field=>field.split(' ')))].filter(Boolean);
+  const tokenScore=queryWords.reduce((total,word)=>total+Math.min(...candidates.map(candidate=>editDistance(word,candidate)/Math.max(word.length,candidate.length,1))),0)/Math.max(queryWords.length,1);
+  const phraseScore=Math.min(...fields.map(field=>editDistance(query,field)/Math.max(query.length,field.length,1)));
+  return Math.min(tokenScore,phraseScore);
+}
 function loadSong(choice){
   if(!choice)return;
+  const currentFrame=youtubePlayer.querySelector('iframe');
+  const keepCurrentFrame=currentFrame&&selectedSong===choice;
   selectedSong=choice;
   songChoices.forEach(button=>{
     const active=button===choice;
     button.classList.toggle('active',active);
     button.setAttribute('aria-pressed',String(active));
   });
-  const videoId=choice.dataset.videoId;
-  const title=choice.dataset.songTitle;
-  const artist=choice.dataset.songArtist;
-  const frame=document.createElement('iframe');
-  frame.title=`${title} by ${artist} — embedded YouTube player`;
-  frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?playsinline=1&rel=0`;
-  frame.loading='eager';
-  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  youtubePlayer.replaceChildren(frame);
+  if(!keepCurrentFrame){
+    const videoId=choice.dataset.videoId;
+    const title=choice.dataset.songTitle;
+    const artist=choice.dataset.songArtist;
+    const frame=document.createElement('iframe');
+    frame.title=`${title} by ${artist} — embedded YouTube player`;
+    frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    frame.loading='eager';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    youtubePlayer.replaceChildren(frame);
+  }
   musicNav.querySelector('small').textContent='Listen now';
 }
-function openMusicPlayer(){musicModal.hidden=false;document.body.style.overflow='hidden';loadSong(selectedSong);$('.music-close').focus()}
-function closeMusicPlayer(){musicModal.hidden=true;document.body.style.overflow='';musicNav.focus()}
+function openMusicPlayer(){musicModal.hidden=false;document.body.style.overflow='hidden';if(!youtubePlayer.querySelector('iframe'))loadSong(selectedSong);$('.music-close').focus()}
+function closeMusicPlayer(){const frame=youtubePlayer.querySelector('iframe');if(frame)frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');musicModal.hidden=true;document.body.style.overflow='';musicNav.focus()}
 document.querySelectorAll('[data-music-open]').forEach(button=>button.addEventListener('click',openMusicPlayer));
 document.querySelectorAll('[data-music-close]').forEach(button=>button.addEventListener('click',closeMusicPlayer));
 songChoices.forEach(button=>button.addEventListener('click',()=>loadSong(button)));
 playlistSearch.addEventListener('input',()=>{
-  const query=playlistSearch.value.trim().toLowerCase();
-  songChoices.forEach(button=>{button.hidden=!button.textContent.toLowerCase().includes(query)});
+  const query=normalizeSongText(playlistSearch.value);
+  const ranked=songChoices.map((button,index)=>({button,index,score:songMatchScore(query,button)}));
+  ranked.sort((a,b)=>a.score-b.score||a.index-b.index);
+  ranked.forEach(({button},index)=>{
+    button.hidden=false;
+    button.style.order=String(index);
+    const number=button.querySelector('span');
+    if(number)number.textContent=String(index+1).padStart(2,'0');
+  });
+  const matches=query?ranked.filter(item=>item.score<=0.68):ranked;
+  songChoices.forEach(button=>{button.hidden=!matches.some(item=>item.button===button)});
+  $('#song-result-count').textContent=query?`${matches.length} CLOSE MATCH${matches.length===1?'':'ES'}`:'TOP 10 PICKS';
+  $('#song-no-results').hidden=matches.length!==0;
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!musicModal.hidden)closeMusicPlayer()});
 
