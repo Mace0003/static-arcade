@@ -19,7 +19,6 @@ const guestGames={
 const musicModal=$('#music-modal');
 const musicNav=$('.nav-music');
 const youtubePlayer=$('#youtube-player');
-const 
 const playlistSearch=$('#playlist-search');
 const songChoices=[...document.querySelectorAll('.song-choice')];
 let selectedSong=songChoices[0];
