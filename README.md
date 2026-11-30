@@ -1,12 +1,16 @@
-# STATIC — Browser Arcade
+# STATIC — Starry Browser Arcade
 
-A small, responsive browser arcade with Snake, Tic-Tac-Toe, 2048, Reflex Rally, Stacker, Neon Dash, Match Up, and Paddle Pop. It uses plain HTML, CSS, and JavaScript; no accounts, downloads, server, or build step are required. Personal bests for Snake and Reflex Rally are saved in the browser on the device where you play.
+STATIC is a responsive browser arcade with a black starfield lobby, a display-style STATIC wordmark, quick game search and filters, and sections for upcoming Music, Scores, and Hangout features.
+
+## Games
+
+Eight lightweight games are made for this site: Snake, Tic-Tac-Toe, 2048, Reflex Rally, Stacker, Neon Dash, Match Up, and Paddle Pop. Three guest games—Merge Numbers, Sudoku, and Sky Stack—are embedded from Mentogames with the creator credit kept beside the player. Mentogames' embed program allows its games to be placed on other sites under its stated terms: https://mentogames.com/for-websites
 
 ## Run it
 
-Open `index.html` in a current browser. The games run locally in that page.
+Open `index.html` in a current browser. The original games run directly in the page. Guest games require an internet connection. No accounts, game downloads, server, or build step are needed.
 
-For local hosting, serve this folder with any static file server and open its address. To publish it, upload the contents of this folder to a static website host such as GitHub Pages, Netlify, or Cloudflare Pages.
+To publish, upload the site files to a static host such as GitHub Pages.
 
 ## Controls
 
@@ -19,4 +23,4 @@ For local hosting, serve this folder with any static file server and open its ad
 - **Match Up:** Flip two cards at a time to find all the pairs.
 - **Paddle Pop:** Use ↑/↓ or W/S to move your paddle against the arcade.
 
-The arcade uses a Google Fonts stylesheet for its display fonts and falls back to system fonts if that stylesheet is unavailable.
+The site uses Google Fonts for its display fonts and falls back to system fonts if the font service is unavailable.

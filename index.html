@@ -1,56 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="Zmjb1iccmvVUkQuopTUnfXzx9bILdd9kuj37zhi2MDc" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f2">
-  <meta name="description" content="STATIC is a quick-play browser arcade with puzzles, classic games, and brain breaks for school and study breaks.">
-  <meta name="keywords" content="STATIC arcade, browser games, puzzle games, brain breaks, learning games">
-  <title>STATIC — Browser Arcade</title>
+  <meta name="theme-color" content="#070910">
+  <meta name="description" content="STATIC is a starry browser arcade with original quick-play games and games officially allowed to be embedded.">
+  <meta name="keywords" content="STATIC arcade, browser games, puzzle games, quick games, embedded games">
+  <meta name="google-site-verification" content="Zmjb1iccmvVUkQuopTUnfXzx9bILdd9kuj37zhi2MDc" />
+  <title>STATIC — Games for the in-between</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="STATIC home"><span class="brand-mark">▰</span><span>STATIC<span class="brand-light"> / arcade</span></span></a>
-      <nav aria-label="Main navigation"><a class="nav-link active" href="#home">Explore</a><a class="nav-link" href="#games">All games</a></nav>
-      <a class="break-pill" href="#games"><span class="pulse"></span> Your break starts here</a>
-    </header>
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="cosmic-header" id="home">
+    <a class="brand" href="#home" aria-label="STATIC home">STATIC<span class="brand-spark">✦</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-game" href="#games">Games <span>↓</span></a>
+      <button class="nav-coming" type="button" disabled><span>Music</span><small>Coming soon</small></button>
+      <button class="nav-coming" type="button" disabled><span>Scores</span><small>Coming soon</small></button>
+      <button class="nav-coming" type="button" disabled><span>Hangout</span><small>Coming soon</small></button>
+    </nav>
+    <a class="header-note" href="#games"><span class="live-dot"></span> YOUR LITTLE ESCAPE</a>
+  </header>
 
-    <main id="home">
-      <section class="hero">
-        <div class="hero-copy"><p class="eyebrow"><span>✦</span> YOUR QUICK-PLAY ARCADE</p><h1>Make room for<br><em>a little fun.</em></h1><p class="hero-desc">Quick games for the in-between moments. Pick one, take a breather, and jump back in whenever you're ready.</p><a class="primary-button" href="#games">Explore the games <span>↘</span></a></div>
-        <div class="hero-art" aria-label="STATIC arcade cabinet"><div class="sunburst"></div><div class="doodle d1">✳</div><div class="doodle d2">✦</div><div class="doodle d3">· · ·</div><div class="arcade"><div class="arcade-top"><span>STATIC<br>ARCADE</span><span class="tiny-star">✦</span></div><div class="arcade-screen"><div class="screen-ball"></div><span>STATIC</span><i class="screen-spark">✳</i></div><div class="arcade-controls"><span></span><span></span><span></span></div><div class="arcade-foot"></div></div><div class="art-note">press play<br>stay curious <span>↗</span></div></div>
-      </section>
+  <main>
+    <section class="hero">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span>✦</span> A SMALL PAUSE, A WHOLE UNIVERSE</p>
+        <h1>Find your <em>little</em><br>corner of fun.</h1>
+        <p class="hero-desc">Quick games, glowing nights, and a place to drift for a minute. Pick something and make yourself at home.</p>
+        <a class="primary-button" href="#games">Explore the games <span>↘</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><div class="planet-ring ring-a"></div><div class="planet-ring ring-b"></div><div class="planet"><span>✦</span><i>✧</i></div><span class="float-star star-a">✦</span><span class="float-star star-b">✧</span><span class="float-star star-c">·</span><span class="visual-caption">THE STATIC<br>GALAXY <b>01</b></span></div>
+      <a class="scroll-cue" href="#games"><span>SCROLL TO PLAY</span><i>↓</i></a>
+    </section>
 
-      <section class="stats" aria-label="Arcade highlights"><div><strong>08</strong><span>quick games</span></div><i></i><div><strong>∞</strong><span>ways to play</span></div><i></i><div><strong>0</strong><span>downloads needed</span></div><div class="stats-aside">A small pause can<br>make a big difference.</div></section>
+    <section class="games-section" id="games">
+      <div class="section-heading"><div><p class="eyebrow"><span>✦</span> CHOOSE YOUR ORBIT</p><h2>Find a game. <em>Lose a minute.</em></h2><p class="section-sub">Made here or invited in with permission. Always ready when you are.</p></div><span class="game-count" id="game-count">11 GAMES</span></div>
+      <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a game..." aria-label="Find a game"></label><div class="filters" role="group" aria-label="Filter games"><button class="filter active" data-filter="all">All <span>11</span></button><button class="filter" data-filter="arcade">Arcade</button><button class="filter" data-filter="puzzle">Puzzle</button><button class="filter" data-filter="guest">Guest games</button></div></div>
+      <div class="game-grid" id="game-grid">
+        <article class="game-card" data-category="arcade quick" data-game="snake"><button class="cover snake-art" data-open="snake" aria-label="Play Snake"><span class="card-kicker">STATIC ORIGINAL</span><div class="snake-board"><b></b><b></b><b></b><b></b><i></i></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Snake</h3><p>Eat, grow, don't bump.</p></div><button class="play-button" data-open="snake">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="puzzle quick" data-game="tictactoe"><button class="cover ttt-art" data-open="tictactoe" aria-label="Play Tic-Tac-Toe"><span class="card-kicker">STATIC ORIGINAL</span><div class="ttt-board"><b>×</b><b></b><b>○</b><b></b><b>×</b><b></b><b>○</b><b></b><b>×</b></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Tic-Tac-Toe</h3><p>A classic little face-off.</p></div><button class="play-button" data-open="tictactoe">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="puzzle" data-game="2048"><button class="cover tiles-art" data-open="2048" aria-label="Play 2048"><span class="card-kicker">STATIC ORIGINAL</span><div class="tiles-board"><b>2</b><b>4</b><b></b><b>8</b><b></b><b>2</b><b>4</b><b></b><b></b></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>2048</h3><p>Slide, match, make 2048.</p></div><button class="play-button" data-open="2048">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="arcade quick" data-game="reaction"><button class="cover reaction-art" data-open="reaction" aria-label="Play Reflex Rally"><span class="card-kicker">STATIC ORIGINAL</span><div class="reaction-sun">✳<small>READY?</small></div><span class="reaction-orbit"></span><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Reflex Rally</h3><p>How quick are your clicks?</p></div><button class="play-button" data-open="reaction">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="arcade quick" data-game="stacker"><button class="cover stack-art" data-open="stacker" aria-label="Play Stacker"><span class="card-kicker">STATIC ORIGINAL</span><div class="stack-tower"><b></b><b></b><b></b><b></b><i></i></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Stacker</h3><p>Drop blocks. Build it tall.</p></div><button class="play-button" data-open="stacker">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="arcade quick" data-game="dash"><button class="cover dash-art" data-open="dash" aria-label="Play Neon Dash"><span class="card-kicker">STATIC ORIGINAL</span><div class="dash-scene"><b></b><i></i><span>✦</span></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Neon Dash</h3><p>Jump the beat. Dodge the spikes.</p></div><button class="play-button" data-open="dash">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="puzzle quick" data-game="memory"><button class="cover memory-art" data-open="memory" aria-label="Play Match Up"><span class="card-kicker">STATIC ORIGINAL</span><div class="memory-preview"><b>✦</b><b>●</b><b>?</b><b>◆</b></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Match Up</h3><p>Find the matching pairs.</p></div><button class="play-button" data-open="memory">Play <span>→</span></button></div></article>
+        <article class="game-card" data-category="arcade quick" data-game="pong"><button class="cover pong-art" data-open="pong" aria-label="Play Paddle Pop"><span class="card-kicker">STATIC ORIGINAL</span><div class="pong-preview"><i></i><b></b><span></span></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Paddle Pop</h3><p>Keep the rally going.</p></div><button class="play-button" data-open="pong">Play <span>→</span></button></div></article>
 
-      <section class="games-section" id="games">
-        <div class="section-heading"><div><p class="eyebrow"><span>✦</span> THE ARCADE</p><h2>Pick your play.</h2><p class="section-sub">Easy to start. Fun to come back to.</p></div><span class="game-count" id="game-count">08 GAMES</span></div>
-        <div class="featured-row"><div class="featured-intro"><span class="featured-mark">✦</span><div><strong>Popular this break</strong><small>Quick picks to jump into</small></div></div><button class="featured-pick" data-open="dash"><span class="pick-icon pick-dash">↗</span><span><b>Neon Dash</b><small>Arcade · 2 min</small></span><i>→</i></button><button class="featured-pick" data-open="2048"><span class="pick-icon pick-tiles">2048</span><span><b>2048</b><small>Puzzle · Think fast</small></span><i>→</i></button><button class="featured-pick" data-open="memory"><span class="pick-icon pick-memory">✦</span><span><b>Match Up</b><small>Brain break · 1 player</small></span><i>→</i></button></div>
-        <div class="recent-row" id="recent-row" hidden><div class="recent-heading"><b>Pick up where you left off</b><span>RECENTLY PLAYED</span></div><div class="recent-picks" id="recent-picks"></div></div>
-        <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a game..." aria-label="Find a game"></label><div class="filters" role="group" aria-label="Filter games"><button class="filter active" data-filter="all">All games <span>8</span></button><button class="filter" data-filter="puzzle">Puzzle</button><button class="filter" data-filter="arcade">Arcade</button><button class="filter" data-filter="quick">Quick play</button></div></div>
-        <div class="game-grid" id="game-grid">
-          <article class="game-card" data-category="arcade quick" data-game="snake"><div class="card-art snake-art"><span class="art-tag">ARCADE</span><div class="snake-board"><b></b><b></b><b></b><b></b><i></i></div><span class="apple">●</span><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Snake</h3><p>Eat, grow, don't bump.</p></div><button class="play-button" data-open="snake" aria-label="Play Snake">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="puzzle quick" data-game="tictactoe"><div class="card-art ttt-art"><span class="art-tag">PUZZLE</span><div class="ttt-board"><b>×</b><b></b><b>○</b><b></b><b>×</b><b></b><b>○</b><b></b><b>×</b></div><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Tic-Tac-Toe</h3><p>A classic little face-off.</p></div><button class="play-button" data-open="tictactoe" aria-label="Play Tic-Tac-Toe">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="puzzle" data-game="2048"><div class="card-art tiles-art"><span class="art-tag">PUZZLE</span><div class="tiles-board"><b>2</b><b>4</b><b></b><b>8</b><b></b><b>2</b><b>4</b><b></b><b></b></div><span class="art-corner">↗</span></div><div class="card-info"><div><h3>2048</h3><p>Slide, match, make 2048.</p></div><button class="play-button" data-open="2048" aria-label="Play 2048">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="arcade quick" data-game="reaction"><div class="card-art reaction-art"><span class="art-tag">QUICK PLAY</span><div class="reaction-sun">✳<small>READY?</small></div><span class="reaction-orbit"></span><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Reflex Rally</h3><p>How quick are your clicks?</p></div><button class="play-button" data-open="reaction" aria-label="Play Reflex Rally">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="arcade quick" data-game="stacker"><div class="card-art stack-art"><span class="art-tag">ARCADE</span><div class="stack-tower"><b></b><b></b><b></b><b></b><i></i></div><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Stacker</h3><p>Drop blocks. Build it tall.</p></div><button class="play-button" data-open="stacker">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="arcade quick" data-game="dash"><div class="card-art dash-art"><span class="art-tag">ARCADE</span><div class="dash-scene"><b></b><i></i><span>✦</span></div><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Neon Dash</h3><p>Jump the beat. Dodge the spikes.</p></div><button class="play-button" data-open="dash">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="puzzle quick" data-game="memory"><div class="card-art memory-art"><span class="art-tag">PUZZLE</span><div class="memory-preview"><b>✦</b><b>●</b><b>?</b><b>◆</b></div><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Match Up</h3><p>Find the matching pairs.</p></div><button class="play-button" data-open="memory">Play <span>→</span></button></div></article>
-          <article class="game-card" data-category="arcade quick" data-game="pong"><div class="card-art pong-art"><span class="art-tag">ARCADE</span><div class="pong-preview"><i></i><b></b><span></span></div><span class="art-corner">↗</span></div><div class="card-info"><div><h3>Paddle Pop</h3><p>Keep the rally going.</p></div><button class="play-button" data-open="pong">Play <span>→</span></button></div></article>
-        </div>
-        <p class="no-results" id="no-results" hidden>No games found. Try another search.</p>
-      </section>
-      <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">▰</span><span>STATIC<span class="brand-light"> / arcade</span></span></a><span>Take a moment. Have some fun.</span><a href="#home">Back to top ↑</a></footer>
-    </main>
-  </div>
+        <article class="game-card guest-card" data-category="guest puzzle" data-game="merge"><button class="cover guest-merge" data-open="embed:merge" aria-label="Play Merge Numbers"><span class="card-kicker">GUEST GAME · MENTOGAMES</span><div class="guest-tiles"><b>2</b><b>4</b><b>8</b><b>16</b></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Merge Numbers</h3><p>Officially embedded · Puzzle</p></div><button class="play-button" data-open="embed:merge">Play <span>→</span></button></div></article>
+        <article class="game-card guest-card" data-category="guest puzzle" data-game="sudoku"><button class="cover guest-sudoku" data-open="embed:sudoku" aria-label="Play Sudoku"><span class="card-kicker">GUEST GAME · MENTOGAMES</span><div class="sudoku-preview"><b>4</b><b></b><b>8</b><b></b><b>5</b><b></b><b>2</b><b></b><b>7</b></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Sudoku</h3><p>Fresh puzzle · Four levels</p></div><button class="play-button" data-open="embed:sudoku">Play <span>→</span></button></div></article>
+        <article class="game-card guest-card" data-category="guest arcade quick" data-game="skystack"><button class="cover guest-stack" data-open="embed:skystack" aria-label="Play Sky Stack"><span class="card-kicker">GUEST GAME · MENTOGAMES</span><div class="guest-stack-tower"><b></b><b></b><b></b><b></b><span>✦</span></div><span class="cover-arrow">↗</span></button><div class="card-info"><div><h3>Sky Stack</h3><p>Officially embedded · Arcade</p></div><button class="play-button" data-open="embed:skystack">Play <span>→</span></button></div></article>
+      </div>
+      <p class="no-results" id="no-results" hidden>No games found. Try another search.</p>
+      <p class="credit-note"><span>✦</span> Guest games are embedded with permission and keep their creator credit. <a href="https://mentogames.com/for-websites" target="_blank" rel="noopener">How embeds work ↗</a></p>
+    </section>
 
-  <div class="modal" id="game-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-backdrop" data-close></div><section class="modal-panel"><div class="modal-head"><div><p class="eyebrow"><span>✦</span> TAKE A QUICK BREAK</p><h2 id="modal-title">Game</h2></div><button class="close-button" data-close aria-label="Close game">×</button></div><div class="game-content" id="game-content"></div></section></div>
+    <section class="coming-soon" aria-label="More features coming soon"><p class="eyebrow"><span>✦</span> MORE OF STATIC IS ON THE WAY</p><div class="coming-grid"><article><span class="coming-icon">♫</span><div><h3>Music</h3><p>Soundtrack your little escape.</p></div><span class="soon-tag">COMING SOON</span></article><article><span class="coming-icon">✧</span><div><h3>Scores</h3><p>Keep your best runs close.</p></div><span class="soon-tag">COMING SOON</span></article><article><span class="coming-icon">☄</span><div><h3>Hangout</h3><p>Meet back here with friends.</p></div><span class="soon-tag">COMING SOON</span></article></div></section>
+    <footer><a class="brand footer-brand" href="#home">STATIC<span class="brand-spark">✦</span></a><span>Keep a little wonder in your day.</span><a href="#home">Back to the stars ↑</a></footer>
+  </main>
+
+  <div class="modal" id="game-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-backdrop" data-close></div><section class="modal-panel"><div class="modal-head"><div><p class="eyebrow"><span>✦</span> YOUR GAME IS READY</p><h2 id="modal-title">Game</h2></div><button class="close-button" data-close aria-label="Close game">×</button></div><div class="game-content" id="game-content"></div></section></div>
 </body>
 </html>
