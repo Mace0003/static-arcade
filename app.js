@@ -20,6 +20,7 @@ const musicModal=$('#music-modal');
 const musicNav=$('.nav-music');
 const spotifyPlayer=$('#spotify-player');
 const spotifyOpenLink=$('#spotify-open-link');
+const playlistSearch=$('#playlist-search');
 const spotifyChoices=[...document.querySelectorAll('.spotify-choice')];
 let selectedPlaylist=spotifyChoices[0];
 function loadSpotifyPlaylist(choice){
@@ -48,6 +49,10 @@ function closeMusicPlayer(){musicModal.hidden=true;document.body.style.overflow=
 document.querySelectorAll('[data-music-open]').forEach(button=>button.addEventListener('click',openMusicPlayer));
 document.querySelectorAll('[data-music-close]').forEach(button=>button.addEventListener('click',closeMusicPlayer));
 spotifyChoices.forEach(button=>button.addEventListener('click',()=>loadSpotifyPlaylist(button)));
+playlistSearch.addEventListener('input',()=>{
+  const query=playlistSearch.value.trim().toLowerCase();
+  spotifyChoices.forEach(button=>{button.hidden=!button.textContent.toLowerCase().includes(query)});
+});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!musicModal.hidden)closeMusicPlayer()});
 
 function filterGames(){
