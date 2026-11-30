@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script src="app.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script src="app.js?v=12" defer></script>
 </head>
 <body>
   <div class="starfield" aria-hidden="true"></div>
@@ -20,7 +20,7 @@
     <a class="brand" href="#home" aria-label="STATIC home">STATIC<span class="brand-spark">✦</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a class="nav-game" href="#games">Games <span>↓</span></a>
-      <button class="nav-coming" type="button" disabled><span>Music</span><small>Coming soon</small></button>
+      <button class="nav-coming nav-music" type="button" data-music-open><span>Music</span><small>Listen now</small></button>
       <button class="nav-coming" type="button" disabled><span>Scores</span><small>Coming soon</small></button>
       <button class="nav-coming" type="button" disabled><span>Hangout</span><small>Coming soon</small></button>
     </nav>
@@ -58,10 +58,12 @@
       <p class="no-results" id="no-results" hidden>No games found. Try another search.</p>
     </section>
 
-    <section class="coming-soon" aria-label="More features coming soon"><p class="eyebrow"><span>✦</span> MORE OF STATIC IS ON THE WAY</p><div class="coming-grid"><article><span class="coming-icon">♫</span><div><h3>Music</h3><p>Soundtrack your little escape.</p></div><span class="soon-tag">COMING SOON</span></article><article><span class="coming-icon">✧</span><div><h3>Scores</h3><p>Keep your best runs close.</p></div><span class="soon-tag">COMING SOON</span></article><article><span class="coming-icon">☄</span><div><h3>Hangout</h3><p>Meet back here with friends.</p></div><span class="soon-tag">COMING SOON</span></article></div></section>
+    <section class="coming-soon" aria-label="More features coming soon"><p class="eyebrow"><span>✦</span> MORE OF STATIC IS ON THE WAY</p><div class="coming-grid"><article class="music-feature"><span class="coming-icon">♫</span><div><h3>Music</h3><p>Pick a little soundscape for your orbit.</p></div><button class="music-feature-button" type="button" data-music-open>Listen <span>→</span></button></article><article><span class="coming-icon">✧</span><div><h3>Scores</h3><p>Keep your best runs close.</p></div><span class="soon-tag">COMING SOON</span></article><article><span class="coming-icon">☄</span><div><h3>Hangout</h3><p>Meet back here with friends.</p></div><span class="soon-tag">COMING SOON</span></article></div></section>
     <footer><a class="brand footer-brand" href="#home">STATIC<span class="brand-spark">✦</span></a><span>Keep a little wonder in your day.</span><a href="#home">Back to the stars ↑</a></footer>
   </main>
 
+
+  <div class="music-modal" id="music-modal" hidden role="dialog" aria-modal="true" aria-labelledby="music-heading"><div class="music-backdrop" data-music-close></div><section class="music-panel"><header class="music-head"><div><p class="eyebrow"><span>✦</span> STATIC SOUNDSTAGE</p><h2 id="music-heading">A little night music.</h2></div><button class="music-close" type="button" data-music-close aria-label="Close music player">×</button></header><div class="music-now"><div class="music-orb" id="music-orb" aria-hidden="true"><span>✦</span></div><div class="music-track-copy"><p id="music-state" class="music-state" aria-live="polite">READY WHEN YOU ARE</p><h3 id="music-track-title">Stardust</h3><p id="music-track-subtitle">Soft lights, slow orbit</p></div></div><div class="track-list" role="group" aria-label="Choose a soundscape"><button class="track-choice active" type="button" data-track="stardust" aria-pressed="true"><span class="track-number">01</span><span class="track-copy"><strong>Stardust</strong><small>Soft lights, slow orbit</small></span><span class="track-spark">✦</span></button><button class="track-choice" type="button" data-track="moonwater" aria-pressed="false"><span class="track-number">02</span><span class="track-copy"><strong>Moonwater</strong><small>Quiet blue reflections</small></span><span class="track-spark">☾</span></button><button class="track-choice" type="button" data-track="aurora" aria-pressed="false"><span class="track-number">03</span><span class="track-copy"><strong>Aurora</strong><small>Color moving through the dark</small></span><span class="track-spark">✧</span></button></div><div class="music-controls"><button class="music-play" id="music-toggle" type="button"><span aria-hidden="true">▶</span> Play</button><label class="volume-control"><span>♫</span><span class="sr-only">Music volume</span><input id="music-volume" type="range" min="0" max="100" value="32" aria-label="Music volume"><output id="volume-value" for="music-volume">32%</output></label></div><p class="music-footnote">Original soundscapes, made live in your browser. Nothing plays until you press Play.</p></section></div>
   <div class="modal" id="game-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-backdrop" data-close></div><section class="modal-panel"><div class="modal-head"><div><p class="eyebrow"><span>✦</span> YOUR GAME IS READY</p><h2 id="modal-title">Game</h2></div><button class="close-button" data-close aria-label="Close game">×</button></div><div class="game-content" id="game-content"></div></section></div>
 </body>
 </html>

@@ -16,6 +16,103 @@ const guestGames={
   cupcake:{title:'Cupcake Rush',src:'https://mentogames.com/embed/cupcake-rush',page:'https://mentogames.com/game/cupcake-rush',height:1044}
 };
 
+const musicModal=$('#music-modal');
+const musicToggle=$('#music-toggle');
+const volumeSlider=$('#music-volume');
+const volumeValue=$('#volume-value');
+const musicState=$('#music-state');
+const musicTrackTitle=$('#music-track-title');
+const musicTrackSubtitle=$('#music-track-subtitle');
+const musicNav=$('.nav-music');
+const soundscapes={
+  stardust:{title:'Stardust',subtitle:'Soft lights, slow orbit',bpm:72,chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]]},
+  moonwater:{title:'Moonwater',subtitle:'Quiet blue reflections',bpm:66,chords:[[62,65,69,72],[57,62,65,69],[53,57,60,65],[55,59,62,65]]},
+  aurora:{title:'Aurora',subtitle:'Color moving through the dark',bpm:78,chords:[[65,69,72,76],[60,64,67,72],[62,65,69,74],[57,60,64,69]]}
+};
+let audioContext=null,musicMaster=null,musicDelay=null,musicTimer=null,nextBeatTime=0,musicBeat=0;
+let selectedSoundscape='stardust',musicPlaying=false;
+function midiHz(note){return 440*Math.pow(2,(note-69)/12)}
+function setupMusicAudio(){
+  if(audioContext)return true;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){musicState.textContent='AUDIO IS NOT AVAILABLE IN THIS BROWSER';return false}
+  audioContext=new AudioContextClass();
+  musicMaster=audioContext.createGain();musicMaster.gain.value=Number(volumeSlider.value)/100;
+  musicDelay=audioContext.createDelay(1);musicDelay.delayTime.value=.34;
+  const feedback=audioContext.createGain();feedback.gain.value=.2;
+  const echoLevel=audioContext.createGain();echoLevel.gain.value=.14;
+  musicMaster.connect(audioContext.destination);
+  musicDelay.connect(feedback);feedback.connect(musicDelay);musicDelay.connect(echoLevel);echoLevel.connect(audioContext.destination);
+  return true;
+}
+function playSoftNote(midi,when,duration,level,type='sine'){
+  const osc=audioContext.createOscillator(),env=audioContext.createGain(),send=audioContext.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(midiHz(midi),when);
+  env.gain.setValueAtTime(.0001,when);env.gain.exponentialRampToValueAtTime(level,when+.035);env.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  send.gain.value=.55;osc.connect(env);env.connect(musicMaster);env.connect(send);send.connect(musicDelay);
+  osc.start(when);osc.stop(when+duration+.06);
+}
+function playSoftChord(chord,when,duration){
+  chord.forEach((midi,index)=>{
+    const osc=audioContext.createOscillator(),env=audioContext.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(midiHz(midi-12),when);
+    const level=index===0?.026:.018;
+    env.gain.setValueAtTime(.0001,when);env.gain.exponentialRampToValueAtTime(level,when+1.1);
+    env.gain.setValueAtTime(level,when+duration-1.3);env.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    osc.connect(env);env.connect(musicMaster);osc.start(when);osc.stop(when+duration+.04);
+  });
+}
+function scheduleMusic(){
+  if(!musicPlaying||!audioContext)return;
+  const song=soundscapes[selectedSoundscape],beatLength=60/song.bpm;
+  while(nextBeatTime<audioContext.currentTime+.18){
+    const chordIndex=Math.floor(musicBeat/8)%song.chords.length,chord=song.chords[chordIndex];
+    if(musicBeat%8===0)playSoftChord(chord,nextBeatTime,beatLength*8);
+    const pattern=[0,1,2,1,3,2,1,2],note=chord[pattern[musicBeat%pattern.length]];
+    if(musicBeat%4!==3)playSoftNote(note+12,nextBeatTime,1.25,.038,'sine');
+    if(musicBeat%8===4)playSoftNote(note+19,nextBeatTime,.9,.018,'triangle');
+    musicBeat++;nextBeatTime+=beatLength;
+  }
+}
+function updateMusicDisplay(){
+  const song=soundscapes[selectedSoundscape];
+  musicTrackTitle.textContent=song.title;musicTrackSubtitle.textContent=song.subtitle;
+  musicState.textContent=musicPlaying?'NOW PLAYING':'READY WHEN YOU ARE';
+  musicToggle.innerHTML=musicPlaying?'<span aria-hidden="true">Ⅱ</span> Pause':'<span aria-hidden="true">▶</span> Play';
+  $('#music-orb').classList.toggle('playing',musicPlaying);
+  musicNav.querySelector('small').textContent=musicPlaying?'Playing':'Listen now';
+  document.querySelectorAll('.track-choice').forEach(button=>{
+    const active=button.dataset.track===selectedSoundscape;
+    button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+  });
+}
+async function startSoundscape(){
+  if(!setupMusicAudio())return;
+  try{await audioContext.resume();musicMaster.gain.setTargetAtTime(Number(volumeSlider.value)/100,audioContext.currentTime,.14)}catch(error){musicState.textContent='TAP PLAY TO ENABLE AUDIO';return}
+  musicPlaying=true;musicBeat=0;nextBeatTime=audioContext.currentTime+.12;
+  clearInterval(musicTimer);scheduleMusic();musicTimer=setInterval(scheduleMusic,100);updateMusicDisplay();
+}
+function pauseSoundscape(){
+  musicPlaying=false;clearInterval(musicTimer);musicTimer=null;
+  if(musicMaster&&audioContext){musicMaster.gain.setTargetAtTime(0,audioContext.currentTime,.12);setTimeout(()=>{if(!musicPlaying&&audioContext?.state==='running')audioContext.suspend()},500)}
+  updateMusicDisplay();
+}
+function openMusicPlayer(){musicModal.hidden=false;document.body.style.overflow='hidden';updateMusicDisplay();$('.music-close').focus()}
+function closeMusicPlayer(){musicModal.hidden=true;document.body.style.overflow='';musicNav.focus()}
+document.querySelectorAll('[data-music-open]').forEach(button=>button.addEventListener('click',openMusicPlayer));
+document.querySelectorAll('[data-music-close]').forEach(button=>button.addEventListener('click',closeMusicPlayer));
+musicToggle.addEventListener('click',()=>musicPlaying?pauseSoundscape():startSoundscape());
+volumeSlider.addEventListener('input',()=>{
+  volumeValue.value=volumeSlider.value+'%';volumeValue.textContent=volumeSlider.value+'%';
+  if(musicMaster&&audioContext)musicMaster.gain.setTargetAtTime(Number(volumeSlider.value)/100,audioContext.currentTime,.08);
+});
+document.querySelectorAll('.track-choice').forEach(button=>button.addEventListener('click',()=>{
+  selectedSoundscape=button.dataset.track;const resume=musicPlaying;
+  if(resume){clearInterval(musicTimer);musicPlaying=false;musicMaster.gain.setTargetAtTime(0,audioContext.currentTime,.08)}
+  updateMusicDisplay();if(resume)setTimeout(startSoundscape,140);
+}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!musicModal.hidden)closeMusicPlayer()});
+
 function filterGames(){
   const term=$('#search').value.trim().toLowerCase();
   let visible=0;
