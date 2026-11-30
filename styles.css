@@ -57,4 +57,4 @@
 @media(max-width:680px){.modal{padding:8px}.modal-panel{width:100%;height:calc(100vh - 16px);padding:13px;border-radius:8px}.modal-head{margin-bottom:9px}.embed-stage{min-height:0}}
 
 /* Zoom embedded cover art so each preview fills its landscape card. */
-.guest-preview-frame{transform:scale(1.9);transform-origin:center center}
+.guest-preview-frame{transform:scale(2.15);transform-origin:center top}
