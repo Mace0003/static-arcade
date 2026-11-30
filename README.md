@@ -4,11 +4,13 @@ STATIC is a responsive browser arcade with a black starfield lobby, a display-st
 
 ## Games
 
-Eight lightweight games are made for this site: Snake, Tic-Tac-Toe, 2048, Reflex Rally, Stacker, Neon Dash, Match Up, and Paddle Pop. Three guest games—Merge Numbers, Sudoku, and Sky Stack—are embedded from Mentogames with the creator credit kept beside the player. Mentogames' embed program allows its games to be placed on other sites under its stated terms: https://mentogames.com/for-websites
+Eight lightweight games are made for this site: Snake, Tic-Tac-Toe, 2048, Reflex Rally, Stacker, Neon Dash, Match Up, and Paddle Pop. Eight guest games—Merge Numbers, Sudoku, Sky Stack, Marble Maze, Pinball Storm, Drift Master, Apex Run, and Cupcake Rush—are officially embedded from Mentogames with a separate creator credit under each preview and player. Its embed program and terms allow iframe embeds when the credit is kept and the provider's frame is used as supplied: https://mentogames.com/for-websites and https://mentogames.com/terms
+
+The guest thumbnails are live previews loaded from each game's permitted embed, rather than copied artwork. Guests may need to tap the Play button within the framed preview to start. An external host can still be unavailable if a visitor's browser, school network, or content filter blocks that host.
 
 ## Run it
 
-Open `index.html` in a current browser. The original games run directly in the page. Guest games require an internet connection. No accounts, game downloads, server, or build step are needed.
+Open `index.html` in a current browser. The original games run directly in the page. Guest games need an internet connection. No accounts, game downloads, server, or build step are needed.
 
 To publish, upload the site files to a static host such as GitHub Pages.
 
