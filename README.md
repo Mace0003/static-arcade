@@ -1,6 +1,6 @@
 # STATIC — Starry Browser Arcade
 
-STATIC is a responsive browser arcade with a black starfield lobby, a display-style STATIC wordmark, quick game search, and an embedded music player.
+STATIC is a responsive browser arcade with a black starfield lobby, a display-style STATIC wordmark, and quick game search.
 
 ## Games
 
@@ -8,7 +8,7 @@ The arcade has two built-in games, Tic-Tac-Toe and Reflex Rally, plus eight gues
 
 ## Music
 
-The Soundstage embeds ten recommended music videos from YouTube in a player on the page. With a restricted YouTube Data API key configured in `app.js`, search queries YouTube for embeddable music videos and can page through additional results. Without that key, search ranks the closest match among the ten built-in picks. Closing the panel pauses the selected song; reopening it keeps the same song and playback position. Playback still depends on YouTube availability, the video's embed settings, API quota, and the visitor's network. YouTube player controls and branding are shown as required by the service.
+Music is marked as coming soon in the lobby while the feature is being reworked. The previous YouTube player and search implementation remains in the source for later work, but there is no active music control in the published interface.
 
 ### Enable broader YouTube search
 
